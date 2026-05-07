@@ -39,15 +39,18 @@ Java 문법을 다시 복습하면서 간단한 콘솔 기반 TodoList를 만들
 - 삭제 / 완료 처리 기능 구현
 - 사용자 입력 예외 처리 추가
 - Scanner를 하나만 사용하도록 구조 수정
+- **[Refactoring] 책임 분리: App.java(UI)와 TodoService.java(비즈니스 로직) 분리**
+- **[Refactoring] 거대했던 메서드를 기능별로 분리 (add, delete, complete, update, find)**
+- **[Refactoring] Todo.java 캡슐화: 변수를 private으로 보호하고 Getter/Setter 적용**
 
 ---
 
 ## 📂 현재 구조
 
 ```
-App.java        // 실행 및 메뉴
-TodoList.java   // 기능 처리
-Todo.java       // 데이터 객체
+App.java         // 실행 및 메뉴, UI(입출력) 전담
+TodoService.java // 할 일 추가/수정/삭제 등 로직 전담
+Todo.java        // 데이터 객체
 ```
 
 ---
